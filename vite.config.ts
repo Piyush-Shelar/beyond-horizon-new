@@ -44,4 +44,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  server: {
+    allowedHosts: [
+      'pockiest-sheena-verisimilar.ngrok-free.dev' // Add your ngrok URL here
+    ]
+  }
 })

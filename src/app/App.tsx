@@ -5,6 +5,8 @@ import { supabase } from '../lib/supabaseClient';
 import Login from './pages/Login';
 import Earth from './components/Earth';
 import SkyEvents from './components/SkyEvents';
+import LocalSpaceEnvironment from './components/LocalSpaceEnvironment';
+
 
 import CosmicWeatherPage from './pages/CosmicWeatherPage';
 import DiscoverPage from './pages/DiscoverPage';
@@ -502,6 +504,9 @@ export default function App() {
         <div ref={skyEventsRef}>
           <SkyEvents />
         </div>
+
+        {/* Local Space Environment */}
+        <LocalSpaceEnvironment />
 
         {/* Footer */}
         <div className="h-[40vh] flex items-center justify-center">

@@ -5,6 +5,7 @@ import { fetchUpcomingLaunches, fetchActiveMissions, fetchHistoricalLaunches } f
 import Starfield from '../components/Starfield';
 import Loader from '../components/Loader';
 import MissionCommanderGroq from '../components/MissionCommanderGroq';
+import ARViewer from '../components/ARViewer';
 import { X, Calendar, Info, Clock, Flag, ChevronRight, Rocket, Target, Globe, Terminal } from 'lucide-react';
 
 const MissionsPage = ({ onBack }: { onBack: () => void }) => {
@@ -374,7 +375,7 @@ const MissionsPage = ({ onBack }: { onBack: () => void }) => {
                                                 <motion.div
                                                     initial={{ opacity: 0, x: -10 }}
                                                     animate={{ opacity: 1, x: 0 }}
-                                                    transition={{ delay: idx * 0.1 }}
+                                                    transition={{ delay: idx * 0.08 }}
                                                     key={idx}
                                                     className="relative pl-10"
                                                 >
@@ -385,6 +386,21 @@ const MissionsPage = ({ onBack }: { onBack: () => void }) => {
                                                     <div className="text-white font-semibold text-lg">{milestone.title}</div>
                                                 </motion.div>
                                             ))}
+                                        </div>
+                                    </section>
+
+                                    {/* AR Viewer Section */}
+                                    <section className="col-span-full mt-8 pt-8 border-t border-white/5">
+                                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                            <div>
+                                                <h3 className="text-xs font-black text-cyan-400 uppercase tracking-[0.3em] mb-2 flex items-center gap-3">
+                                                    <Globe className="w-4 h-4" /> Augmented Reality
+                                                </h3>
+                                                <p className="text-sm text-gray-400 max-w-md">
+                                                    Place this mission object on any real-world surface using your device's camera.
+                                                </p>
+                                            </div>
+                                            <ARViewer mission={selectedMission} />
                                         </div>
                                     </section>
                                 </div>
